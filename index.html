@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEOPORT - Sistema Integrado de Gestión Portuaria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/themes.css">
+</head>
+<body class="min-h-screen port-bg theme-dark">
+    <!-- Mobile Header -->
+    <header class="lg:hidden gradient-bg p-4 flex justify-between items-center sticky top-0 z-50">
+        <h1 class="text-xl font-bold neoport-logo">NEOPORT</h1>
+        <div class="flex items-center gap-4">
+            <div class="theme-toggle" id="themeToggle">
+                <i class="fas fa-sun"></i>
+                <i class="fas fa-moon"></i>
+            </div>
+            <button id="mobileMenuButton" class="text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Grid Layout -->
+    <div class="grid-layout min-h-screen flex flex-col lg:grid">
+        <!-- Desktop Sidebar -->
+        <aside class="hidden lg:block gradient-bg p-4 overflow-y-auto sticky top-0 h-screen">
+            <div class="flex flex-col items-center mb-6">
+                <h1 class="text-2xl font-bold neoport-logo">NEOPORT</h1>
+                <p class="neoport-subtitle text-center text-sm mt-1">Sistema Integrado de Gestión Portuaria</p>
+
+                <div class="theme-toggle mt-4" id="desktopThemeToggle">
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+            <nav>
+                <ul class="space-y-2">
+                    <!-- Definición -->
+                    <li class="section-item p-3 rounded-lg cursor-pointer active" data-section="definición">
+                        <div class="flex justify-between items-center">
+                            <span><i class="fas fa-lightbulb mr-2"></i> Definición</span>
+                            <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                        </div>
+                        <ul class="subsection-list mt-2 ml-6 space-y-1">
+                            <li class="menu-item p-2 rounded-lg active" data-subsection="concepto-general">
+                                <i class="fas fa-book-open mr-2"></i> Introducción
+                            </li>
+                        </ul>
+                    </li>
+
+                     <!-- Gemelo Digital -->
+                    <li class="section-item p-3 rounded-lg cursor-pointer" data-section="gemelo-digital">
+                        <div class="flex justify-between items-center">
+                            <span><i class="fas fa-cube mr-2"></i> Gemelo Digital</span>
+                            <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                        </div>
+                        <ul class="subsection-list mt-2 ml-6 space-y-1">
+                            <li class="menu-item p-2 rounded-lg" data-subsection="visualizacion-tecnica">
+                                <i class="fas fa-drafting-compass mr-2"></i> Visualización Técnica
+                            </li>
+                            <li class="menu-item p-2 rounded-lg" data-subsection="visualizacion-volumetrica">
+                                <i class="fas fa-cubes mr-2"></i> Visualización Volumétrica
+                            </li>
+                            <li class="menu-item p-2 rounded-lg" data-subsection="representacion-fisica">
+                                <i class="fas fa-ruler-combined mr-2"></i> Representación Física
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Simulación 3D -->
+                    <li class="section-item p-3 rounded-lg cursor-pointer" data-section="simulacion-3d">
+                        <div class="flex justify-between items-center">
+                            <span><i class="fas fa-vr-cardboard mr-2"></i> Simulación 3D</span>
+                            <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                        </div>
+                        <ul class="subsection-list mt-2 ml-6 space-y-1">
+                            <li class="menu-item p-2 rounded-lg" data-subsection="hawknest-shipping">
+                                <i class="fas fa-ship mr-2"></i> Hawknest Shipping
+                            </li>
+                            <li class="menu-item p-2 rounded-lg" data-subsection="flexsim">
+                                <i class="fas fa-chart-line mr-2"></i> FlexSim - Tiempo Real
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Análisis ML -->
+                    <li class="section-item p-3 rounded-lg cursor-pointer" data-section="analisis-ml">
+                        <div class="flex justify-between items-center">
+                            <span><i class="fas fa-brain mr-2"></i> Análisis ML</span>
+                            <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                        </div>
+                        <ul class="subsection-list mt-2 ml-6 space-y-1">
+                            <li class="menu-item p-2 rounded-lg" data-subsection="prediccion-tiempos">
+                                <i class="fas fa-clock mr-2"></i> Predicción de Tiempos
+                            </li>
+                            <li class="menu-item p-2 rounded-lg" data-subsection="clasificacion-carga">
+                                <i class="fas fa-boxes mr-2"></i> Clasificación de Carga
+                            </li>
+                            <li class="menu-item p-2 rounded-lg" data-subsection="optimizacion-recursos">
+                                <i class="fas fa-cogs mr-2"></i> Optimización de Recursos
+                            </li>
+                        </ul>
+                    </li>
+                    
+<!-- Simulación Creativa (reemplaza Control de Calidad) -->
+<li class="section-item p-3 rounded-lg cursor-pointer" data-section="simulacion-creativa">
+    <div class="flex justify-between items-center">
+        <span><i class="fas fa-magic mr-2"></i> Simulación Creativa</span>
+        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+    </div>
+    <ul class="subsection-list mt-2 ml-6 space-y-1">
+        <li class="menu-item p-2 rounded-lg" data-subsection="automatizacion-creativa">
+            <i class="fas fa-robot mr-2"></i> Automatización Creativa
+        </li>
+    </ul>
+</li>
+
+                    
+                     
+                    <!-- Gestión de Datos -->
+                    <li class="section-item p-3 rounded-lg cursor-pointer" data-section="gestion-datos">
+                        <div class="flex justify-between items-center">
+                            <span><i class="fas fa-database mr-2"></i> Gestión de Datos</span>
+                            <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                        </div>
+                        <ul class="subsection-list mt-2 ml-6 space-y-1">
+                            <li class="menu-item p-2 rounded-lg" data-subsection="almacenamiento-mysql">
+                                <i class="fas fa-server mr-2"></i> Base de Datos MySQL
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Evaluación -->
+                    <li class="section-item p-3 rounded-lg cursor-pointer" data-section="evaluacion">
+                        <div class="flex justify-between items-center">
+                            <span><i class="fas fa-clipboard-check mr-2"></i> Evaluación</span>
+                            <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                        </div>
+                        <ul class="subsection-list mt-2 ml-6 space-y-1">
+                            <li class="menu-item p-2 rounded-lg" data-subsection="cuestionario">
+                                <i class="fas fa-question-circle mr-2"></i> Cuestionario
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+<!-- Mobile Sidebar -->
+<aside class="mobile-menu fixed inset-y-0 left-0 w-64 gradient-bg p-4 z-40 lg:hidden">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-xl font-bold neoport-logo">NEOPORT</h1>
+        <button id="closeMobileMenu" class="text-white focus:outline-none">
+            <i class="fas fa-times text-xl"></i>
+        </button>
+    </div>
+    <nav>
+        <ul class="space-y-2">
+            <!-- Definición -->
+            <li class="section-item p-3 rounded-lg cursor-pointer active" data-section="definición">
+                <div class="flex justify-between items-center">
+                    <span><i class="fas fa-lightbulb mr-2"></i> Definición</span>
+                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </div>
+                <ul class="subsection-list mt-2 ml-6 space-y-1">
+                    <li class="menu-item p-2 rounded-lg active" data-subsection="concepto-general">
+                        <i class="fas fa-book-open mr-2"></i> Introducción
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Gemelo Digital -->
+            <li class="section-item p-3 rounded-lg cursor-pointer" data-section="gemelo-digital">
+                <div class="flex justify-between items-center">
+                    <span><i class="fas fa-cube mr-2"></i> Gemelo Digital</span>
+                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </div>
+                <ul class="subsection-list mt-2 ml-6 space-y-1">
+                    <li class="menu-item p-2 rounded-lg" data-subsection="visualizacion-tecnica">
+                        <i class="fas fa-drafting-compass mr-2"></i> Visualización Técnica
+                    </li>
+                    <li class="menu-item p-2 rounded-lg" data-subsection="visualizacion-volumetrica">
+                        <i class="fas fa-cubes mr-2"></i> Visualización Volumétrica
+                    </li>
+                    <li class="menu-item p-2 rounded-lg" data-subsection="representacion-fisica">
+                        <i class="fas fa-ruler-combined mr-2"></i> Representación Física
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Simulación 3D -->
+            <li class="section-item p-3 rounded-lg cursor-pointer" data-section="simulacion-3d">
+                <div class="flex justify-between items-center">
+                    <span><i class="fas fa-vr-cardboard mr-2"></i> Simulación 3D</span>
+                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </div>
+                <ul class="subsection-list mt-2 ml-6 space-y-1">
+                    <li class="menu-item p-2 rounded-lg" data-subsection="hawknest-shipping">
+                        <i class="fas fa-ship mr-2"></i> Hawknest Shipping
+                    </li>
+                    <li class="menu-item p-2 rounded-lg" data-subsection="flexsim">
+                        <i class="fas fa-chart-line mr-2"></i> FlexSim - Tiempo Real
+                    </li>
+                </ul>
+            </li>
+            
+            <!-- Análisis ML -->
+            <li class="section-item p-3 rounded-lg cursor-pointer" data-section="analisis-ml">
+                <div class="flex justify-between items-center">
+                    <span><i class="fas fa-brain mr-2"></i> Análisis ML</span>
+                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </div>
+                <ul class="subsection-list mt-2 ml-6 space-y-1">
+                    <li class="menu-item p-2 rounded-lg" data-subsection="prediccion-tiempos">
+                        <i class="fas fa-clock mr-2"></i> Predicción de Tiempos
+                    </li>
+                    <li class="menu-item p-2 rounded-lg" data-subsection="clasificacion-carga">
+                        <i class="fas fa-boxes mr-2"></i> Clasificación de Carga
+                    </li>
+                    <li class="menu-item p-2 rounded-lg" data-subsection="optimizacion-recursos">
+                        <i class="fas fa-cogs mr-2"></i> Optimización de Recursos
+                    </li>
+                </ul>
+            </li>
+            
+<!-- Simulación Creativa (reemplaza Control de Calidad) -->
+<li class="section-item p-3 rounded-lg cursor-pointer" data-section="simulacion-creativa">
+    <div class="flex justify-between items-center">
+        <span><i class="fas fa-magic mr-2"></i> Simulación Creativa</span>
+        <i class="fas fa-chevron-down text-xs transition-transform"></i>
+    </div>
+    <ul class="subsection-list mt-2 ml-6 space-y-1">
+        <li class="menu-item p-2 rounded-lg" data-subsection="automatizacion-creativa">
+            <i class="fas fa-robot mr-2"></i> Automatización Creativa
+        </li>
+        <li class="menu-item p-2 rounded-lg" data-subsection="simulacion-estrategica">
+            <i class="fas fa-project-diagram mr-2"></i> Estrategias Creativas
+        </li>
+    </ul>
+</li>
+
+            <!-- Gestión de Datos -->
+            <li class="section-item p-3 rounded-lg cursor-pointer" data-section="gestion-datos">
+                <div class="flex justify-between items-center">
+                    <span><i class="fas fa-database mr-2"></i> Gestión de Datos</span>
+                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </div>
+                <ul class="subsection-list mt-2 ml-6 space-y-1">
+                    <li class="menu-item p-2 rounded-lg" data-subsection="almacenamiento-mysql">
+                        <i class="fas fa-server mr-2"></i> Base de Datos MySQL
+                    </li>
+                </ul>
+            </li>
+            
+            <!-- Evaluación -->
+            <li class="section-item p-3 rounded-lg cursor-pointer" data-section="evaluacion">
+                <div class="flex justify-between items-center">
+                    <span><i class="fas fa-clipboard-check mr-2"></i> Evaluación</span>
+                    <i class="fas fa-chevron-down text-xs transition-transform"></i>
+                </div>
+                <ul class="subsection-list mt-2 ml-6 space-y-1">
+                    <li class="menu-item p-2 rounded-lg" data-subsection="cuestionario">
+                        <i class="fas fa-question-circle mr-2"></i> Cuestionario
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+</aside>
+        <!-- Main Content (Theory) -->
+        <main class="p-2 lg:p-3 col-span-1 lg:col-span-1 order-2 lg:order-none h-screen">
+            <div class="content-viewer rounded-xl p-3 h-full flex flex-col">
+                <h2 id="contentTitle" class="text-xl font-bold mb-3">Bienvenido a NEOPORT</h2>
+                <div id="contentDescription" class="prose prose-invert max-w-none flex-grow">
+                    <p>Seleccione una categoría del menú para ver los contenidos. Los archivos asociados aparecerán en el panel derecho.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- File Viewer -->
+        <div class="p-2 lg:p-3 flex flex-col h-full lg:h-screen order-1 lg:order-none lg:col-span-1">
+            <div class="content-viewer rounded-xl flex-grow overflow-hidden">
+                <div id="mediaContainer" class="w-full h-[calc(100vh-120px)] lg:h-full flex items-center justify-center bg-gray-900 relative" style="min-height: 0;">
+                    <div id="dynamicContent" class="w-full h-full">
+                        <div class="w-full h-full flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-ship text-5xl mb-4 text-gray-600"></i>
+                                <p class="text-gray-400">Visualización de contenido portuario</p>
+                                <p class="text-sm text-gray-500 mt-2">Seleccione un elemento del carrusel para verlo aquí</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="fullscreenButton" class="fullscreen-btn" title="Pantalla completa">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Carousel (shown on all devices) -->
+            <div class="lg:mt-auto h-32 relative w-full">
+                <div class="carousel-wrapper relative w-full h-full">
+                    <div id="desktopCarousel" class="carousel-container h-full px-4"></div>
+                    <div id="carouselNav" class="flex justify-between absolute top-0 left-0 w-full h-full pointer-events-none">
+                        <button id="carouselPrev" class="carousel-nav prev pointer-events-auto" aria-label="Previous">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button id="carouselNext" class="carousel-nav next pointer-events-auto" aria-label="Next">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="carouselCounter" class="text-center text-sm text-gray-200 bg-black bg-opacity-50 rounded-full px-3 py-1 absolute bottom-2 right-2">
+                    <span id="currentItem">1</span> / <span id="totalItems">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <!-- Asistente Inteligente con DeepSeek R1T2 Chimera -->
+<div class="assistant-container">
+    <div class="assistant-chat" id="assistantChat">
+        <div class="chat-header">
+            <div>
+                <h3 class="font-bold">Asistente NEOPORT IA</h3>
+                <p class="text-xs opacity-80">Con DeepSeek R1T2 Chimera</p>
+            </div>
+            <button id="closeChat" class="text-white">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                ¡Hola! Soy tu asistente virtual de NEOPORT con inteligencia artificial. 
+                ¿En qué puedo ayudarte hoy con el sistema de gestión portuaria?
+            </div>
+            <div class="message bot">
+                Puedo asistirte con: Gemelo Digital, Simulación 3D, Análisis con Machine Learning, 
+                Control de Calidad Six Sigma, Gestión de Datos MySQL y más.
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Escribe tu pregunta sobre NEOPORT...">
+            <button id="sendMessage">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+    <button class="assistant-button pulse" id="assistantButton">
+        <i class="fas fa-robot"></i>
+        <span class="ai-badge">IA</span>
+    </button>
+</div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/navigation.js"></script>
+    <script src="assets/js/theme-toggle.js"></script>
+    <script src="assets/js/assistant.js"></script>
+    <script src="assets/js/carousel.js"></script>
+</body>
+</html>
